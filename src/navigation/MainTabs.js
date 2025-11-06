@@ -1,4 +1,5 @@
 import React from 'react';
+import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from '../screens/HomeScreen';
@@ -9,6 +10,25 @@ import colors from '../theme/colors';
 
 const Tab = createBottomTabNavigator();
 
+function CircleIcon({ name, focused }) {
+  return (
+    <View
+      style={{
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        backgroundColor: focused ? colors.accent + '33' : 'transparent',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: focused ? 1 : 0,
+        borderColor: colors.accent,
+      }}
+    >
+      <Ionicons name={name} size={20} color={focused ? colors.accent : '#BBBBBB'} />
+    </View>
+  );
+}
+
 export default function MainTabs() {
   return (
     <Tab.Navigator
@@ -18,15 +38,17 @@ export default function MainTabs() {
           backgroundColor: colors.glass85,
           borderTopWidth: 1,
           borderTopColor: colors.borderLight,
-          paddingBottom: 5,
-          paddingTop: 5,
-          height: 60,
+          paddingBottom: 6,
+          paddingTop: 6,
+          height: 64,
         },
-        tabBarActiveTintColor: colors.textPrimary,
-        tabBarInactiveTintColor: '#888',
+        tabBarShowLabel: true,
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: '#BBBBBB',
         tabBarLabelStyle: {
           fontFamily: 'PoppinsRegular',
-          fontSize: 12,
+          fontSize: 11,
+          marginTop: 2,
         },
       }}
     >
@@ -34,36 +56,28 @@ export default function MainTabs() {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
-          ),
+          tabBarIcon: ({ focused }) => <CircleIcon name="home" focused={focused} />,
         }}
       />
       <Tab.Screen
         name="Scoring"
         component={ScoringScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="clipboard" size={size} color={color} />
-          ),
+          tabBarIcon: ({ focused }) => <CircleIcon name="clipboard" focused={focused} />,
         }}
       />
       <Tab.Screen
         name="Leaderboard"
         component={LeaderboardScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="trophy" size={size} color={color} />
-          ),
+          tabBarIcon: ({ focused }) => <CircleIcon name="trophy" focused={focused} />,
         }}
       />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
-          ),
+          tabBarIcon: ({ focused }) => <CircleIcon name="person" focused={focused} />,
         }}
       />
     </Tab.Navigator>

@@ -16,6 +16,9 @@ export const colors = {
   textPrimary: '#FFFFFF',
   textSecondary: '#BBBBBB',
 
+  // Primary accent (previous blue theme)
+  accent: '#00BFFF', // Deep Sky Blue
+
   // Team accents
   blue: '#4169E1',    // Royal Blue
   red: '#DC143C',     // Crimson

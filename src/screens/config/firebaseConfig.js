@@ -3,7 +3,8 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getAnalytics } from "firebase/analytics";
 
-/**
+/**npx expo export:web
+
  * Firebase Configuration
  * 
  * To set up Firebase:

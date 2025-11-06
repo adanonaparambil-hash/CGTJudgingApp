@@ -118,12 +118,12 @@ const styles = StyleSheet.create({
   },
   button: {
     width: '100%',
-    backgroundColor: 'rgba(65,105,225,0.4)',
+    backgroundColor: 'rgba(0,191,255,0.3)',
     paddingVertical: 15,
     borderRadius: 10,
     marginTop: 20,
     borderWidth: 1,
-    borderColor: 'rgba(65,105,225,0.6)',
+    borderColor: 'rgba(0,191,255,0.5)',
   },
   buttonDisabled: {
     opacity: 0.6,
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   forgotPasswordText: {
-    color: colors.blue,
+    color: colors.accent,
     fontFamily: 'PoppinsRegular',
     fontSize: 14,
   },

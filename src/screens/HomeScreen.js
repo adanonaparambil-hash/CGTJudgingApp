@@ -44,7 +44,7 @@ export default function HomeScreen({ navigation }) {
                     </Text>
                   </View>
                   <TouchableOpacity 
-                    style={[styles.scoreButton, { backgroundColor: team.color + '40' }]}
+                    style={[styles.scoreButton, { backgroundColor: team.color + '40', borderWidth: 1, borderColor: team.color + '80' }]}
                     onPress={() => navigation.navigate('Scoring', { teamId: team.id })}
                   >
                     <Text style={styles.scoreButtonText}>Score Now</Text>
@@ -126,6 +126,7 @@ const styles = StyleSheet.create({
   scoreValue: {
     fontSize: 36,
     fontFamily: 'PoppinsBold',
+    // team color applied inline in JSX where available
   },
   scoreButton: {
     paddingVertical: 12,
@@ -133,6 +134,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     marginTop: 10,
+    // background and border set inline using team color alpha
   },
   scoreButtonText: {
     color: colors.textPrimary,

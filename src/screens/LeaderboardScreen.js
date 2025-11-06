@@ -12,11 +12,6 @@ export default function LeaderboardScreen() {
     return emojis[index] || `${index + 1}.`;
   };
 
-  const getRankColor = (index) => {
-    const colors = ['#FFD700', '#C0C0C0', '#CD7F32'];
-    return colors[index] || '#fff';
-  };
-
   return (
     <ImageBackground 
       source={{ uri: 'https://images.unsplash.com/photo-1557683316-973673baf926' }} 
@@ -33,11 +28,7 @@ export default function LeaderboardScreen() {
           leaderboard.map((team, index) => (
             <View 
               key={team.id} 
-              style={[
-                styles.rankCard,
-                index < 3 && styles.topRankCard,
-                { borderColor: team.color }
-              ]}
+              style={[styles.rankCard, index < 3 && styles.topRankCard, { borderColor: team.color }]}
             >
               <BlurView intensity={50} tint="dark" style={styles.cardBlur}>
                 <View style={styles.rankHeader}>
@@ -46,7 +37,9 @@ export default function LeaderboardScreen() {
                     <Text style={styles.rankNumber}>#{index + 1}</Text>
                   </View>
                   <View style={styles.teamInfo}>
-                    <Text style={styles.teamLogo}>{team.logo}</Text>
+                    <View style={[styles.logoCircle, { borderColor: team.color, backgroundColor: team.color + '26' }]}> 
+                      <Text style={styles.teamLogo}>{team.logo}</Text>
+                    </View>
                     <Text style={styles.teamName}>{team.name}</Text>
                   </View>
                 </View>
@@ -153,10 +146,18 @@ const styles = StyleSheet.create({
   teamInfo: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
+  },
+  logoCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   teamLogo: {
-    fontSize: 32,
+    fontSize: 22,
   },
   teamName: {
     fontSize: 20,
@@ -170,6 +171,7 @@ const styles = StyleSheet.create({
   },
   scoreItem: {
     alignItems: 'center',
+    minWidth: 120,
   },
   scoreLabel: {
     fontSize: 12,

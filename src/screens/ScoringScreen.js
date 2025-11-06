@@ -166,9 +166,9 @@ export default function ScoringScreen({ navigation, route }) {
                           step={0.1}
                           value={scores[categoryKey]?.[item.key] || 0}
                           onValueChange={(value) => updateScore(categoryKey, item.key, value)}
-                          minimumTrackTintColor={getActiveTeam()?.color || '#00BFFF'}
+                          minimumTrackTintColor={getActiveTeam()?.color || colors.accent}
                           maximumTrackTintColor="rgba(255,255,255,0.2)"
-                          thumbTintColor={getActiveTeam()?.color || '#00BFFF'}
+                          thumbTintColor={getActiveTeam()?.color || colors.accent}
                         />
                       </View>
                     ))}
@@ -182,7 +182,7 @@ export default function ScoringScreen({ navigation, route }) {
           <View style={styles.totalCard}>
             <BlurView intensity={50} tint="dark" style={styles.cardBlur}>
               <Text style={styles.totalLabel}>Total Score</Text>
-              <Text style={[styles.totalValue, { color: getActiveTeam()?.color }]}>
+              <Text style={[styles.totalValue, { color: getActiveTeam()?.color || colors.accent }]}>
                 {getTotalScore().toFixed(1)}/{(Object.keys(SCORING_CRITERIA).reduce((sum, cat) => sum + SCORING_CRITERIA[cat].items.length, 0) * 10)}
               </Text>
             </BlurView>
